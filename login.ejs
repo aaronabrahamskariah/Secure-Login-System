@@ -1,0 +1,12 @@
+<%- include('_head') %>
+<h1>Login</h1>
+<% if (registered) { %><p class="ok">Registration successful. Please log in.</p><% } %>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="/login" autocomplete="off">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Username <input name="username" required maxlength="50"></label>
+  <label>Password <input type="password" name="password" required maxlength="64"></label>
+  <button>Login</button>
+</form>
+<p>No account? <a href="/register">Register</a></p>
+<%- include('_foot') %>

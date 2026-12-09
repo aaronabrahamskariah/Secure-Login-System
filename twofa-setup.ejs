@@ -1,0 +1,12 @@
+<%- include('_head') %>
+<h1>Set up 2FA</h1>
+<p>Scan this QR code with Google Authenticator or Authy, then enter the 6-digit code.</p>
+<img src="<%= qr %>" alt="2FA QR code" width="200" height="200">
+<p>Can't scan? Enter this key manually: <code><%= secret %></code></p>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="/2fa/setup">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>6-digit code <input name="token" inputmode="numeric" pattern="\d{6}" maxlength="6" required></label>
+  <button>Verify and enable</button>
+</form>
+<%- include('_foot') %>

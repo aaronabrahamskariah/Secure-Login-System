@@ -1,0 +1,18 @@
+<%- include('_head') %>
+<h1>Welcome, <%= user.username %></h1>
+<p>Email: <%= email %></p>
+<p>Two-factor authentication: <strong><%= twofa ? 'Enabled' : 'Disabled' %></strong></p>
+<% if (!twofa) { %>
+  <p><a href="/2fa/setup">Enable 2FA</a></p>
+<% } else { %>
+  <form method="post" action="/2fa/disable">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Confirm password to disable 2FA <input type="password" name="password" required></label>
+    <button>Disable 2FA</button>
+  </form>
+<% } %>
+<form method="post" action="/logout">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="secondary">Logout</button>
+</form>
+<%- include('_foot') %>

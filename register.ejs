@@ -1,0 +1,14 @@
+<%- include('_head') %>
+<h1>Register</h1>
+<% if (errors.length) { %><ul class="err"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul><% } %>
+<form method="post" action="/register" autocomplete="off">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Username <input name="username" required maxlength="20" value="<%= values.username || '' %>"></label>
+  <label>Email <input type="email" name="email" required value="<%= values.email || '' %>"></label>
+  <label>Password <input type="password" name="password" required maxlength="64"></label>
+  <label>Confirm password <input type="password" name="confirm" required maxlength="64"></label>
+  <small>8-64 chars with upper, lower, digit and special character.</small>
+  <button>Create account</button>
+</form>
+<p>Already registered? <a href="/login">Login</a></p>
+<%- include('_foot') %>

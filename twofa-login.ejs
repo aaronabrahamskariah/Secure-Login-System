@@ -1,0 +1,10 @@
+<%- include('_head') %>
+<h1>Two-factor authentication</h1>
+<p>Enter the 6-digit code from your authenticator app.</p>
+<% if (error) { %><p class="err"><%= error %></p><% } %>
+<form method="post" action="/login/2fa">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Code <input name="token" inputmode="numeric" pattern="\d{6}" maxlength="6" required autofocus></label>
+  <button>Verify</button>
+</form>
+<%- include('_foot') %>
